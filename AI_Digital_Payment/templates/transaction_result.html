@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transaction Result</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            width:450px;
+            text-align:center;
+            box-shadow:0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .success{
+            color:green;
+            font-size:28px;
+        }
+
+        .info{
+            margin-top:20px;
+            text-align:left;
+        }
+
+        .info p{
+            font-size:18px;
+            margin:10px 0;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 20px;
+            background:#007bff;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+        .safe{
+            color:green;
+            font-weight:bold;
+        }
+
+        .fraud{
+            color:red;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1 class="success">✅ Transfer Successful</h1>
+
+    <p>{{ message }}</p>
+
+    <div class="info">
+
+        <p>
+            <strong>Receiver Mobile:</strong>
+            {{ receiver }}
+        </p>
+
+        <p>
+            <strong>Amount:</strong>
+            ₹{{ amount }}
+        </p>
+
+        <p>
+            <strong>Fraud Status:</strong>
+
+            {% if fraud_status == "Fraud Transaction" %}
+                <span class="fraud">🚨 Fraud Transaction Detected</span>
+            {% else %}
+                <span class="safe">✅ Safe Transaction</span>
+            {% endif %}
+        </p>
+
+        <p>
+            <strong>Transaction Status:</strong>
+            Completed
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

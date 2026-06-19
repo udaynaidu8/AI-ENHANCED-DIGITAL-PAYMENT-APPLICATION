@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Bills | AI PayFlow{% endblock %}
+{% block content %}
+<div class="panel form-panel">
+    <p class="eyebrow">Bill payment</p>
+    <h1>Pay Bills</h1>
+    <form method="post" action="{{ url_for('pay_bill') }}" class="needs-validation" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Bill Type</label>
+                <select class="form-select" name="bill_type" required>
+                    <option>Electricity</option>
+                    <option>Water</option>
+                    <option>Internet</option>
+                    <option>Mobile Recharge</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Amount</label>
+                <input class="form-control" type="number" min="1" step="0.01" name="amount" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Device Type</label>
+                <select class="form-select" name="device_type">
+                    <option>Web</option>
+                    <option>Mobile</option>
+                    <option>Unknown</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Location</label>
+                <select class="form-select" name="location">
+                    <option>Home</option>
+                    <option>Office</option>
+                    <option>Travel</option>
+                    <option>Foreign</option>
+                    <option>Unknown</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn btn-primary mt-3" type="submit">Pay Bill</button>
+    </form>
+</div>
+{% endblock %}

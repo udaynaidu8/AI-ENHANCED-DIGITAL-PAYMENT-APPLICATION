@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login | Gradious Pay{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+    <div class="panel">
+        <h2>Login</h2>
+        <form method="post" action="{{ url_for('login') }}" class="needs-validation" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input class="form-control" type="email" name="email" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input class="form-control" type="password" name="password" required>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Login</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

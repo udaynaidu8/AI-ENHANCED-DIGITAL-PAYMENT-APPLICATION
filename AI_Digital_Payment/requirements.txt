@@ -1,0 +1,11 @@
+Flask==3.0.3
+Flask-WTF==1.2.1
+mysql-connector-python==9.0.0
+Werkzeug==3.0.3
+python-dotenv==1.0.1
+openai==1.93.0
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.1
+joblib==1.4.2
+install geocoder

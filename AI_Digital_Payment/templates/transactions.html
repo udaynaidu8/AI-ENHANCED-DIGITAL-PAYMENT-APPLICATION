@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Transactions | AI PayFlow{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Audit trail</p>
+        <h1>Transaction History</h1>
+    </div>
+</div>
+<div class="panel">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+            <tr>
+                <th>Date</th><th>Amount</th><th>Sender</th><th>Receiver</th><th>Category</th><th>Status</th><th>Fraud Status</th><th>Location</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for tx in transactions %}
+                <tr>
+                    <td>{{ tx.transaction_time }}</td>
+                    <td>Rs. {{ "%.2f"|format(tx.amount) }}</td>
+                    <td>{{ tx.sender or "Wallet" }}</td>
+                    <td>{{ tx.receiver or "Service Provider" }}</td>
+                    <td>{{ tx.category }}</td>
+                    <td><span class="badge text-bg-{{ 'success' if tx.status == 'SUCCESS' else 'warning' if tx.status == 'PENDING' else 'danger' }}">{{ tx.status }}</span></td>
+                    <td>{{ tx.fraud_status }}</td>
+                    <td>{{ tx.location }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7" class="text-muted">No transactions found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

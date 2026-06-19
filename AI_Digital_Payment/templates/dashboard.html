@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | AI PayFlow{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Welcome, {{ user.name }}</p>
+        <h1>Dashboard</h1>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('transfer') }}">Send Money</a>
+</div>
+
+<div class="metric-grid">
+    <div class="metric"><span>Wallet Balance</span><strong>Rs. {{ "%.2f"|format(balance) }}</strong></div>
+    <div class="metric"><span>Total Transactions</span><strong>{{ total_transactions }}</strong></div>
+    <div class="metric"><span>Monthly Spending</span><strong>Rs. {{ "%.2f"|format(monthly_spending) }}</strong></div>
+    <div class="metric"><span>Fraud Alerts</span><strong>{{ fraud_alerts }}</strong></div>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-8">
+        <div class="panel">
+            <h3>Monthly Spending</h3>
+            <canvas id="monthlyChart" height="120"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="panel">
+            <h3>Fraud Statistics</h3>
+            <canvas id="fraudChart" height="230"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="panel">
+            <h3>Category Expenses</h3>
+            <canvas id="categoryChart" height="180"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="panel insight-panel">
+            <h3>AI Insights</h3>
+            <p>{{ ai_insight }}</p>
+            <a class="btn btn-outline-primary" href="{{ url_for('generate_insights_route') }}">View insights</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+window.dashboardData = {
+    monthly: {{ monthly_chart|tojson }},
+    categories: {{ category_chart|tojson }},
+    fraud: {{ fraud_chart|tojson }}
+};
+renderDashboardCharts(window.dashboardData);
+</script>
+{% endblock %}

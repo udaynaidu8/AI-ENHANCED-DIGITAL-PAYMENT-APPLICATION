@@ -1,0 +1,252 @@
+:root {
+    --ink: #15202b;
+    --muted: #65717f;
+    --brand: #0f766e;
+    --brand-dark: #0b5f59;
+    --surface: #ffffff;
+    --line: #d9e2ec;
+    --bg: #f3f7f8;
+    --accent: #c2410c;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-nav {
+    background: #12242f;
+}
+
+.hero {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    padding: clamp(2rem, 5vw, 5rem);
+    color: white;
+    background:
+        linear-gradient(90deg, rgba(18,36,47,.94), rgba(18,36,47,.62)),
+        url("https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1600&q=80") center/cover;
+}
+
+.hero-copy {
+    max-width: 720px;
+}
+
+.hero h1,
+.page-head h1,
+.form-panel h1 {
+    font-weight: 750;
+    letter-spacing: 0;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: .78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: .35rem;
+}
+
+.hero .eyebrow {
+    color: #fbbf24;
+}
+
+.panel,
+.metric {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 8px 22px rgba(21,32,43,.05);
+}
+
+.panel {
+    padding: 1.25rem;
+}
+
+.panel h2,
+.panel h3 {
+    font-size: 1.15rem;
+    font-weight: 750;
+    margin-bottom: 1rem;
+}
+
+.auth-wrap {
+    min-height: 74vh;
+    display: grid;
+    place-items: center;
+}
+
+.auth-wrap .panel {
+    width: min(100%, 460px);
+}
+
+.page-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.metric {
+    padding: 1.1rem;
+    min-height: 105px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.metric span {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.metric strong {
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.btn-primary {
+    background: var(--brand);
+    border-color: var(--brand);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--brand-dark);
+    border-color: var(--brand-dark);
+}
+
+.btn-outline-primary {
+    color: var(--brand);
+    border-color: var(--brand);
+}
+
+.btn-outline-primary:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+}
+
+.form-panel {
+    max-width: 860px;
+    margin-inline: auto;
+}
+
+.insight-panel p {
+    color: #314151;
+    line-height: 1.7;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+@media (max-width: 992px) {
+    .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .page-head {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .metric-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.card{
+    border-radius:20px;
+}
+
+.form-control{
+    border-radius:12px;
+}
+
+.btn-primary{
+    border-radius:12px;
+    padding:12px;
+    font-weight:600;
+}
+
+body{
+    background:#f4f7fc;
+}
+body {
+    transition: all 0.3s ease;
+}
+
+.dark-mode {
+    background-color: #121212 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode * {
+    color: #ffffff;
+}
+
+.dark-mode .card {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border: 1px solid #333;
+}
+
+.dark-mode .navbar {
+    background-color: #000 !important;
+}
+
+.dark-mode table,
+.dark-mode .table,
+.dark-mode th,
+.dark-mode td {
+    color: #ffffff !important;
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+    border: 1px solid #444 !important;
+}
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
+    color: #cccccc !important;
+}
+
+.dark-mode a {
+    color: #66b3ff !important;
+}
+
+.dark-mode .form-control {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+    border: 1px solid #444 !important;
+}
+
+.dark-mode .form-control:focus {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .btn-outline-dark {
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+.dark-mode .btn-outline-dark:hover {
+    background-color: #ffffff !important;
+    color: #121212 !important;
+}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}AI PayFlow{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">AI-enhanced payments</p>
+        <h1>AI PayFlow</h1>
+        <p class="lead">A secure Flask and MySQL wallet app with fraud detection, bill payments, transfer history, and AI financial insights.</p>
+        <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Create account</a>
+            <a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

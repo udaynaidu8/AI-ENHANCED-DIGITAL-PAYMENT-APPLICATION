@@ -1,0 +1,31 @@
+transaction_amount,transaction_frequency,transaction_hour,device_type,location,previous_pattern_score,failed_attempts,fraud_status
+150,3,10,Web,Home,0.90,0,Safe Transaction
+250,4,12,Mobile,Home,0.86,0,Safe Transaction
+1200,8,22,Mobile,Travel,0.58,1,Suspicious Transaction
+9500,18,2,Unknown,Foreign,0.18,4,High Fraud Risk
+80,2,9,Web,Home,0.95,0,Safe Transaction
+4200,11,23,Mobile,Travel,0.42,2,Suspicious Transaction
+15000,25,1,Unknown,Foreign,0.10,6,High Fraud Risk
+600,5,14,Web,Office,0.80,0,Safe Transaction
+7000,15,3,Web,Foreign,0.24,3,High Fraud Risk
+2100,9,21,Mobile,Office,0.52,1,Suspicious Transaction
+310,4,16,Mobile,Home,0.88,0,Safe Transaction
+18000,28,0,Unknown,Foreign,0.08,7,High Fraud Risk
+3500,10,20,Web,Travel,0.48,2,Suspicious Transaction
+99,1,11,Mobile,Home,0.97,0,Safe Transaction
+5200,12,23,Unknown,Foreign,0.31,3,High Fraud Risk
+750,3,13,Web,Office,0.84,0,Safe Transaction
+2400,8,19,Mobile,Travel,0.56,1,Suspicious Transaction
+11000,20,4,Unknown,Foreign,0.16,5,High Fraud Risk
+430,5,15,Mobile,Home,0.83,0,Safe Transaction
+2900,9,22,Web,Travel,0.50,2,Suspicious Transaction
+13000,21,2,Unknown,Foreign,0.14,5,High Fraud Risk
+200,2,8,Web,Home,0.93,0,Safe Transaction
+1600,7,18,Mobile,Office,0.61,1,Suspicious Transaction
+8200,17,1,Unknown,Foreign,0.22,4,High Fraud Risk
+540,3,10,Web,Home,0.89,0,Safe Transaction
+3900,10,21,Mobile,Travel,0.45,2,Suspicious Transaction
+17000,27,3,Unknown,Foreign,0.11,6,High Fraud Risk
+670,4,12,Mobile,Office,0.82,0,Safe Transaction
+4600,13,23,Web,Foreign,0.35,3,Suspicious Transaction
+12500,23,0,Unknown,Foreign,0.12,6,High Fraud Risk
